@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="احسب المستوى والدرجة والراتب بعد الترقية في سلم الوظائف التعليمية.">
+<meta name="theme-color" content="#103b32">
+<title>حاسبة أثر الترقية | الوظائف التعليمية</title>
+<style>
+:root{color-scheme:light;--ink:#122e27;--muted:#52675f;--green:#17624a;--line:#dce7e0;--paper:#f4f7f4;--mint:#ecf7ef;--gold:#f3d498}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{width:min(1120px,calc(100% - 44px));margin-inline:auto}
+header{background:#103b32;color:white;overflow:hidden}
+.brand{display:flex;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff30;font-weight:650}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:#e4f2e7;color:#174c3b;display:grid;place-items:center;font-size:23px;line-height:1}
+.hero{position:relative;isolation:isolate;padding:35px 0 43px}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.28;margin:0 0 12px;letter-spacing:-.025em}
+.hero p{margin:0;color:#dcece3;max-width:570px}
+.illustration{position:absolute;inset-inline-end:14px;bottom:0;width:252px;height:100%;pointer-events:none;z-index:-1;display:flex;direction:ltr;align-items:flex-end;gap:9px;opacity:.88}
+.illustration i{display:block;width:56px;border:1px solid #a6d2b366;border-radius:10px 10px 0 0;background:linear-gradient(160deg,#9dd2ac45,#9dd2ac04)}
+.illustration i:nth-child(1){height:30%}.illustration i:nth-child(2){height:47%}.illustration i:nth-child(3){height:64%}.illustration i:nth-child(4){height:82%;background:linear-gradient(160deg,#f3d49868,#f3d4980c);border-color:#f3d4987d}
+main{padding:27px 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 25px #17362a08}
+form{padding:22px 24px}
+h2{font-size:1.25rem;margin:0;font-weight:750}
+.fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px;margin:15px 0 18px}
+label{font-size:.91rem;display:block;font-weight:650;margin-bottom:6px}
+.select{position:relative}
+.select::after{content:"";position:absolute;inset-inline-end:18px;top:18px;width:8px;height:8px;transform:rotate(45deg);border:solid #2b594a;border-width:0 2px 2px 0;pointer-events:none}
+select,button,input{font:inherit}
+select{appearance:none;width:100%;min-height:48px;border:1px solid #cbdad0;border-radius:10px;background:#f9fbf9;color:var(--ink);padding:7px 12px;padding-inline-end:35px}
+select:disabled{opacity:.65}
+:focus-visible{outline:3px solid #247e65;outline-offset:3px}
+button{border-radius:10px;min-height:45px;padding:7px 19px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:#fff;border:1px solid var(--green)}
+.primary:hover{background:#124f3c}
+.primary:disabled{background:#e2ebe5;color:#52675f;border-color:#e2ebe5;cursor:default}
+.secondary{background:white;color:var(--green);border:1px solid #cbdad0}
+.secondary:hover{background:var(--mint)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.employment-field{max-width:300px;margin-bottom:16px}
+.allowance-section{border-top:1px solid var(--line);padding-top:13px;margin:0 0 16px}
+.allowance-question{max-width:270px}
+.allowance-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:11px}
+.allowance-option{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.allowance-choice{display:flex;align-items:center;gap:8px;margin:0;min-height:28px;cursor:pointer}
+.allowance-choice input{inline-size:18px;block-size:18px;margin:0;accent-color:var(--green)}
+.allowance-rate{margin-top:8px}
+.allowance-rate input{width:100%;min-height:44px;border:1px solid #cbdad0;border-radius:8px;background:#f9fbf9;color:var(--ink);padding:5px 11px}
+.allowance-hint{margin:6px 0 0;color:var(--muted);font-size:.84rem;grid-column:1/-1}
+.salaries{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px}
+.salary{padding:20px 22px;min-width:0}
+.after{border-color:#b2d6be}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:.82rem;font-weight:700;background:var(--mint);color:#205540;border-radius:7px;padding:2px 9px}
+.position{color:var(--muted);margin:4px 0 11px;font-size:.92rem;min-height:1.55em}
+dl{margin:0}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+dt{font-size:.93rem}
+dd{margin:0;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+dd small,.summary small{font-size:.74rem;color:var(--muted);white-space:nowrap;font-weight:500}
+.net{background:#f0f4f1;border:0;border-radius:10px;padding:9px 11px;margin-top:5px;font-weight:750}
+.after .net{background:var(--mint)}
+.net dd{font-size:1.09rem}
+.state{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+.summary{margin-top:16px;padding:16px 21px;background:#e7f3e9;border:1px solid #c2decb;border-radius:14px}
+.summary h2{font-size:1.08rem;margin-bottom:6px}
+.summary dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.summary dt{color:var(--muted);font-size:.84rem}
+.summary dd{font-size:1.11rem}
+.promotion-note{margin:13px 0 0;padding:9px 12px;border-inline-start:3px solid #b42318;border-radius:8px;background:#fff1f0;color:#9b1c16;font-size:.9rem}
+details{margin-top:16px;border-top:1px solid var(--line);padding:10px 2px 0;color:var(--muted);font-size:.86rem}
+details p{margin:7px 0}
+summary{cursor:pointer;color:#245542;font-weight:700}
+a{color:#155c46;text-underline-offset:3px}
+.credit{margin-top:1px;padding:14px 0 19px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.86rem}
+.credit strong{color:var(--ink)}
+@media(max-width:790px){.illustration{opacity:.35;inset-inline-end:-15px}}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 28px)}
+  .brand{padding:12px 0}
+  .hero{padding:24px 0 27px}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:.95rem}
+  .illustration{width:150px}
+  main{padding-top:15px}
+  form,.salary{padding:16px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .field:first-child{grid-column:1/-1}
+  .employment-field{max-width:none}
+  .allowance-question{max-width:none}
+  .allowance-options{grid-template-columns:1fr}
+  .allowance-choice{min-height:44px}
+  .select select,.allowance-rate input{font-size:max(1rem,16px)}
+  .actions{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .actions button{padding-inline:12px}
+  .salaries{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .summary dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #promotion-result{scroll-margin-block-start:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> سلم رواتب الوظائف التعليمية</div>
+    <div class="hero">
+      <h1>حاسبة أثر الترقية</h1>
+      <p>اعرف المستوى والدرجة التي تنتقل إليها بعد الترقية، وقارن راتبك قبل الانتقال وبعده.</p>
+      <div class="illustration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <form class="panel" id="calculator" aria-labelledby="form-title">
+    <h2 id="form-title">بياناتك الحالية</h2>
+    <div class="fields">
+      <div class="field"><label for="rank">الرتبة الحالية</label><div class="select"><select id="rank" required></select></div></div>
+      <div class="field"><label for="level">المستوى</label><div class="select"><select id="level" required disabled></select></div></div>
+      <div class="field"><label for="grade">الدرجة</label><div class="select"><select id="grade" required disabled></select></div></div>
+    </div>
+    <div class="employment-field">
+      <label for="employment-system">نظام التعيين</label>
+      <div class="select">
+        <select id="employment-system">
+          <option value="civil">نظام الخدمة المدنية</option>
+          <option value="labor">نظام العمل (عقود)</option>
+        </select>
+      </div>
+    </div>
+    <div class="allowance-section">
+      <div class="allowance-question">
+        <label for="has-allowances">هل لديك بدل إضافي؟</label>
+        <div class="select"><select id="has-allowances" aria-controls="allowance-options"><option value="no">لا</option><option value="yes">نعم</option></select></div>
+      </div>
+      <div class="allowance-options" id="allowance-options" hidden>
+        <div class="allowance-option">
+          <label class="allowance-choice"><input id="special-allowance" type="checkbox" disabled> بدل التربية الخاصة</label>
+          <div class="allowance-rate" id="special-rate-field" hidden>
+            <label for="special-rate">نسبة بدل التربية الخاصة (%)</label>
+            <input id="special-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال ١٠" disabled>
+          </div>
+        </div>
+        <div class="allowance-option">
+          <label class="allowance-choice"><input id="remote-allowance" type="checkbox" disabled> بدل المناطق النائية</label>
+          <div class="allowance-rate" id="remote-rate-field" hidden>
+            <label for="remote-rate">نسبة بدل المناطق النائية (%)</label>
+            <input id="remote-rate" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال ٥" disabled>
+          </div>
+        </div>
+        <p class="allowance-hint">أدخل النسبة المعتمدة لك. تقدير ما بعد الترقية يفترض استمرار البدل بالنسبة نفسها.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit" id="calculate" disabled>احسب الترقية</button>
+      <button class="secondary" id="reset" type="reset">إعادة التعيين</button>
+    </div>
+  </form>
+  <section class="salaries" aria-label="مقارنة الراتب" aria-live="polite">
+    <article class="panel salary">
+      <div class="panel-head"><h2>الراتب الحالي</h2><span class="tag">قبل الترقية</span></div>
+      <p class="position" id="before-position">حدّد الرتبة والمستوى والدرجة</p>
+      <dl id="before-pay"></dl>
+    </article>
+    <article class="panel salary after" id="promotion-result">
+      <div class="panel-head"><h2 id="promotion-heading" tabindex="-1">الراتب بعد الترقية</h2><span class="tag">الرتبة التالية</span></div>
+      <p class="position" id="after-position">تظهر الرتبة والمستوى والدرجة هنا</p>
+      <dl id="after-pay"></dl>
+      <p class="state" id="status" hidden></p>
+    </article>
+  </section>
+  <section class="summary" id="summary" aria-live="polite" hidden>
+    <h2>أثر الترقية على الراتب</h2>
+    <dl id="summary-pay"></dl>
+    <p class="promotion-note" id="promotion-note" hidden><strong>ملاحظة:</strong> علاوتك القادمة سوف تتأجل لمدة إكمال سنة على الدرجة السادسة</p>
+  </section>
+  <details>
+    <summary>طريقة الحساب ومصدر البيانات</summary>
+    <p>تُضاف العلاوة السنوية لمستواك الحالي إلى راتبك الأساسي لتحديد الحد الأدنى بعد الترقية. ثم تختار الحاسبة أول درجة في الرتبة التالية يبلغ راتبها الأساسي هذا الحد أو يتجاوزه.</p>
+    <p>لحساب الصافي التقديري، تُضاف البدلات المختارة وبدل النقل إلى الأساسي. تستخدم الحاسبة خصم ٩٪ من الأساسي للخدمة المدنية و٩٫٧٥٪ لنظام العمل (التقاعد وساند). قد تختلف نسبة الخصم الفعلية بحسب نظام التأمينات الذي تخضع له.</p>
+    <p><a href="https://www.hrsd.gov.sa/sites/default/files/2024-11/لائحة%20الوظائف%20التعليمية.pdf#page=12" target="_blank" rel="noopener">لائحة الوظائف التعليمية، المادة (٢٧)</a></p>
+  </details>
+</main>
+<footer class="wrap credit">إعداد وتصميم : <strong>متعب العيسي</strong></footer>
+<script>
+// Each level lists its first basic salary, annual increment, transport allowance and grade count.
+const ranks = [
+  {name:'مساعد معلم / معلم', levels:[[5200,300,500,6],[7000,320,700,6],[8920,340,700,6],[10960,360,700,6],[13120,380,700,6],[15400,400,700,6]]},
+  {name:'معلم ممارس', levels:[[7570,500,700,6],[10570,520,700,6],[13690,540,700,6],[16930,540,700,6],[20170,540,700,3]]},
+  {name:'معلم متقدم', levels:[[9950,540,700,6],[13190,560,700,6],[16550,580,700,6],[20030,580,900,4]]},
+  {name:'معلم خبير', levels:[[12650,600,700,6],[16250,620,900,6],[19970,640,900,6]]}
+];
+const ordinals = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const deductionRates = {civil:900, labor:975}; // Percentages in basis points.
+const whole = new Intl.NumberFormat('ar-SA-u-nu-arab');
+const withDecimals = new Intl.NumberFormat('ar-SA-u-nu-arab',{minimumFractionDigits:2, maximumFractionDigits:2});
+const byId = (id) => document.getElementById(id);
+const form = byId('calculator');
+const rankInput = byId('rank');
+const levelInput = byId('level');
+const gradeInput = byId('grade');
+const employmentInput = byId('employment-system');
+const hasAllowances = byId('has-allowances');
+const allowanceOptions = byId('allowance-options');
+const allowanceInputs = [
+  {label:'بدل التربية الخاصة', choice:byId('special-allowance'), field:byId('special-rate-field'), rate:byId('special-rate')},
+  {label:'بدل المناطق النائية', choice:byId('remote-allowance'), field:byId('remote-rate-field'), rate:byId('remote-rate')}
+];
+const calculate = byId('calculate');
+const status = byId('status');
+const summary = byId('summary');
+let showPromotion = false;
+
+function salaryAt(rank, level, grade, deductionRate = deductionRates.civil) {
+  const [start, annual, transport] = ranks[rank].levels[level];
+  const basic = start + annual * grade;
+  const deductionInHalalas = Math.round(basic * deductionRate / 100);
+  const netInHalalas = (basic + transport) * 100 - deductionInHalalas;
+  return {rank, level, grade, annual, transport, basic, netInHalalas, deductionRate};
+}
+function findPromotion(current) {
+  const nextRank = current.rank + 1;
+  if (!ranks[nextRank]) return null;
+  const minimum = current.basic + current.annual;
+  for (const [level, [start, annual, , grades]] of ranks[nextRank].levels.entries()) {
+    const grade = Math.max(0, Math.ceil((minimum - start) / annual));
+    if (grade < grades) return salaryAt(nextRank, level, grade, current.deductionRate);
+  }
+  return null;
+}
+function parsePercentage(input) {
+  const normalized = input.trim()
+    .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+    .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٫,]/g, '.')
+    .replace(/\s*[%٪]$/, '');
+  if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(normalized)) return null;
+  const percentage = Number(normalized);
+  return percentage > 0 && percentage <= 100 ? percentage : null;
+}
+function selectedAllowances() {
+  const enabled = hasAllowances.value === 'yes';
+  allowanceOptions.hidden = !enabled;
+  const selected = [];
+  for (const {label, choice, field, rate} of allowanceInputs) {
+    choice.disabled = !enabled;
+    const active = enabled && choice.checked;
+    field.hidden = !active;
+    rate.disabled = !active;
+    rate.required = active;
+    const percentage = active ? parsePercentage(rate.value) : null;
+    rate.setCustomValidity(active && rate.value.trim() && percentage === null
+      ? 'أدخل نسبة أكبر من صفر وحتى ١٠٠، بمنزلتين عشريتين على الأكثر.'
+      : '');
+    if (active) selected.push({label, percentage});
+  }
+  allowanceInputs[0].choice.setCustomValidity(enabled && selected.length === 0 ? 'اختر بدلًا واحدًا على الأقل.' : '');
+  return enabled && (selected.length === 0 || selected.some(({percentage}) => percentage === null)) ? null : selected;
+}
+function addAllowances(salary, allowances) {
+  if (!salary || !allowances) return salary;
+  const allowanceBase = ranks[salary.rank].levels[0][0];
+  const amounts = allowances.map(({label, percentage}) => ({
+    label,
+    halalas: Math.round(allowanceBase * Math.round(percentage * 100) / 100)
+  }));
+  const netInHalalas = amounts.reduce((net, {halalas}) => net + halalas, salary.netInHalalas);
+  return {...salary, amounts, netInHalalas};
+}
+function options(input, prompt, labels) {
+  input.replaceChildren(new Option(prompt, ''), ...labels.map((label, index) => new Option(label, String(index))));
+  input.disabled = labels.length === 0;
+}
+function currentSalary() {
+  const values = [rankInput.value, levelInput.value, gradeInput.value];
+  return values.includes('') ? null : salaryAt(...values.map(Number), deductionRates[employmentInput.value]);
+}
+function place(salary) {
+  return ranks[salary.rank].name + ' · المستوى ' + ordinals[salary.level] + ' · الدرجة ' + whole.format(salary.grade + 1);
+}
+function valueText(value, decimals, signed) {
+  if (value === undefined) return '—';
+  const formatter = decimals ? withDecimals : whole;
+  const prefix = signed && value > 0 ? '+' : '';
+  return '<bdi>' + prefix + formatter.format(value) + '</bdi> <small>ريال</small>';
+}
+function salaryRows(id, salary, allowances) {
+  const allowanceRows = (salary?.amounts ?? [])
+    .map(({label,halalas}) => [label,halalas / 100,true,false]);
+  byId(id).innerHTML = [
+    ['الراتب الأساسي',salary?.basic,false,false],
+    ['بدل النقل',salary?.transport,false,false],
+    ...allowanceRows,
+    ['صافي الراتب التقديري',salary && allowances ? salary.netInHalalas / 100 : undefined,true,true]
+  ].map(([label,value,decimals,net]) => '<div class="metric' + (net ? ' net' : '') + '"><dt>' + label + '</dt><dd>' + valueText(value,decimals,false) + '</dd></div>').join('');
+}
+function refresh() {
+  const allowances = selectedAllowances();
+  const current = addAllowances(currentSalary(), allowances);
+  const nextRank = rankInput.value === '' ? null : ranks[Number(rankInput.value) + 1];
+  calculate.disabled = !current;
+  byId('before-position').textContent = current ? place(current) : 'حدّد الرتبة والمستوى والدرجة';
+  byId('after-position').textContent = nextRank?.name || 'تظهر الرتبة والمستوى والدرجة هنا';
+  status.hidden = true;
+  if (rankInput.value !== '' && !nextRank) {
+    byId('after-position').textContent = 'معلم خبير هي أعلى رتبة في السلم';
+  }
+  salaryRows('before-pay', current, allowances);
+  salaryRows('after-pay', null, allowances);
+  summary.hidden = true;
+  if (showPromotion && current) renderPromotion(current, allowances);
+}
+function initialize() {
+  showPromotion = false;
+  employmentInput.value = 'civil';
+  hasAllowances.value = 'no';
+  for (const {choice, rate} of allowanceInputs) {
+    choice.checked = false;
+    rate.value = '';
+  }
+  options(rankInput, 'اختر الرتبة', ranks.map((rank) => rank.name));
+  options(levelInput, 'اختر المستوى', []);
+  options(gradeInput, 'اختر الدرجة', []);
+  refresh();
+}
+rankInput.addEventListener('change', () => {
+  showPromotion = false;
+  const rank = rankInput.value === '' ? null : ranks[Number(rankInput.value)];
+  const levels = rank ? ordinals.slice(0, rank.levels.length) : [];
+  options(levelInput, 'اختر المستوى', levels);
+  options(gradeInput, 'اختر الدرجة', []);
+  refresh();
+});
+levelInput.addEventListener('change', () => {
+  showPromotion = false;
+  const count = levelInput.value === '' ? 0 : ranks[Number(rankInput.value)].levels[Number(levelInput.value)][3];
+  options(gradeInput, 'اختر الدرجة', Array.from({length:count}, (_, index) => whole.format(index + 1)));
+  refresh();
+});
+gradeInput.addEventListener('change', () => {
+  showPromotion = false;
+  refresh();
+});
+employmentInput.addEventListener('change', refresh);
+hasAllowances.addEventListener('change', refresh);
+for (const {choice, rate} of allowanceInputs) {
+  choice.addEventListener('change', refresh);
+  rate.addEventListener('input', refresh);
+}
+form.addEventListener('reset', (event) => {
+  event.preventDefault();
+  initialize();
+  rankInput.focus();
+});
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  showPromotion = true;
+  refresh();
+  if (window.matchMedia('(max-width: 620px)').matches) {
+    byId('promotion-heading').focus({preventScroll:true});
+    byId('promotion-result').scrollIntoView({block:'start'});
+  }
+});
+function renderPromotion(current, allowances) {
+  const promoted = addAllowances(findPromotion(current), allowances);
+  if (!promoted) {
+    status.textContent = current.rank === ranks.length - 1
+      ? 'راتبك الحالي معروض بحسب آخر رتبة في السلم.'
+      : 'لا توجد درجة تحقق الحد الأدنى المطلوب في الرتبة التالية (' + whole.format(current.basic + current.annual) + ' ريال أساسي).';
+    status.hidden = false;
+    return;
+  }
+  byId('after-position').textContent = place(promoted);
+  salaryRows('after-pay', promoted, allowances);
+  const items = [
+    ['علاوتك السنوية الحالية',current.annual,false,false],
+    ['علاوتك السنوية بعد الترقية',promoted.annual,false,false],
+    ['زيادة الراتب الأساسي',promoted.basic - current.basic,false,true],
+    ['فرق صافي الراتب',allowances ? (promoted.netInHalalas - current.netInHalalas) / 100 : undefined,true,true]
+  ];
+  byId('summary-pay').innerHTML = items.map(([label,value,decimals,signed]) => '<div><dt>' + label + '</dt><dd>' + valueText(value,decimals,signed) + '</dd></div>').join('');
+  byId('promotion-note').hidden = promoted.grade + 1 !== 6;
+  summary.hidden = false;
+}
+initialize();
+</script>
+</body>
+</html>
